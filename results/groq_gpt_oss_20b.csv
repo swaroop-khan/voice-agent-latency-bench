@@ -1,0 +1,466 @@
+prompt_id,tier,mode,model,stt_ms,llm_ttft_ms,llm_avg_itl_ms,llm_total_ms,tts_ttfa_ms,e2e_ttfa_ms,total_words,response_text
+S01,simple,streaming,qwen/qwen3.8-27b,180.28,481.03,17.24,1054.68,140.52,802.53,19,"Hey! I'm doing well, thanks for asking — always happy to chat. How about you? How's your day going?"
+S02,simple,streaming,qwen/qwen3.8-27b,180.62,219.26,2.4,377.16,140.42,557.1,6,The capital of France is **Paris**.
+S03,simple,streaming,qwen/qwen3.8-27b,180.2,309.58,5.52,771.7,140.52,658.34,49,"This appears to be the start of our conversation, so there isn't a previous question for me to repeat. If you're referring to a question from a different session or conversation, I don't have access to that. Feel free to ask me anything, and I'll be happy to help!"
+S04,simple,streaming,qwen/qwen3.8-27b,180.75,225.63,6.43,681.98,140.53,565.59,40,"**API** stands for **Application Programming Interface**.
+
+It's a set of rules and protocols that allows different software applications to communicate with each other. APIs define how requests should be made, how data is formatted, and what responses will be returned."
+S05,simple,streaming,qwen/qwen3.8-27b,180.84,372.39,6.76,1407.72,140.44,698.61,90,"Great! I'd be happy to help with an interview. Just to make sure we're on the same page, could you let me know:
+
+1. **Who is interviewing whom?** Would you like me to act as the interviewer for a job/role, or would you like to interview me about a topic?
+2. **What role or subject?** (e.g., a specific job title like ""Senior Frontend Developer,"" a general behavior interview, a technical screen, etc.)
+3. **Any preferences?** (e.g., formal/casual tone, number of questions, feedback style)
+
+Let me know and we'll get started!"
+S06,simple,streaming,qwen/qwen3.8-27b,180.29,280.7,4.16,601.4,140.67,633.89,29,"Bengaluru is in the **Indian Standard Time (IST)** zone, which is **UTC+5:30**. India observes a single time zone across the entire country and does not observe daylight saving time."
+S07,simple,streaming,qwen/qwen3.8-27b,180.57,289.35,3.48,511.54,140.57,690.53,18,"Python is a high-level, general-purpose, interpreted programming language known for its clean, readable syntax and extensive standard library."
+S08,simple,streaming,qwen/qwen3.8-27b,180.37,345.84,7.23,639.41,140.43,671.07,18,"You're welcome! If you have any other questions or need help with something else, feel free to ask."
+S09,simple,streaming,qwen/qwen3.8-27b,180.82,586.72,2.22,1383.52,140.49,928.81,201,"## HTTP is **stateless** by design.
+
+Each HTTP request is independent and self-contained. The server retains no memory of previous requests from the same client. Every request must carry all the information needed to be processed, including authentication, context, etc.
+
+**Why stateless?**
+
+- Simpler to implement and scale
+- Easier to load-balance (any server can handle any request)
+- More resilient (no server-side session data to lose)
+
+**So how does state get maintained in practice?**
+
+Stateful behavior is *emulated on top of* HTTP using patterns like:
+
+| Mechanism | How it works |
+|-----------|-------------|
+| **Cookies** | Server sends a cookie in the response; client echoes it back on subsequent requests |
+| **Session tokens** | A token (e.g., in `Authorization` header or cookie) lets the server look up server-side state |
+| **URL params** | State encoded directly in URLs (less common now due to security concerns) |
+| **Hidden form fields** | For multi-step form flows |
+
+**Key distinction:**
+
+- **Protocol level** → stateless
+- **Application level** → stateful (built *on top of* HTTP)
+
+HTTP/2 and HTTP/3 don't change this — they add features like multiplexing and connection-level advantages, but the protocol itself remains stateless at the request/response level."
+S10,simple,streaming,qwen/qwen3.8-27b,180.33,295.95,1.16,450.3,140.51,629.53,11,MySQL and PostgreSQL are two of the most popular SQL databases.
+M01,moderate,streaming,qwen/qwen3.8-27b,180.24,312.6,1.4,937.77,140.39,643.74,231,"# Lists vs. Tuples in Python
+
+## Core Difference
+
+| Feature | List `[]` | Tuple `()` |
+|---|---|---|
+| **Mutability** | Mutable (changeable) | Immutable (fixed) |
+| **Syntax** | `[1, 2, 3]` | `(1, 2, 3)` |
+| **Performance** | Slightly slower | Slightly faster |
+| **Hashable** | No | Yes (if all elements are) |
+
+## Mutability
+
+This is the most important distinction.
+
+```python
+# Lists can be modified
+nums = [1, 2, 3]
+nums[0] = 99       # ✅ works
+nums.append(4)     # ✅ works
+nums.remove(2)     # ✅ works
+
+# Tuples cannot
+coords = (1, 2, 3)
+coords[0] = 99     # ❌ TypeError
+coords.append(4)   # ❌ AttributeError
+```
+
+## When to Use Which
+
+**Use a list** when you need a collection that will change over time:
+```python
+shopping_cart = [""apples"", ""bananas""]
+shopping_cart.append(""oranges"")
+```
+
+**Use a tuple** when the data represents a fixed record or structure:
+```python
+point = (3, 7)
+rgb = (255, 128, 0)
+day_of_week = (""Mon"", ""Tue"", ""Wed"", ""Thu"", ""Fri"", ""Sat"", ""Sun"")
+```
+
+## Tuples Can Be Used as Dictionary Keys
+
+Because they're hashable, tuples can serve as dictionary keys — lists cannot:
+
+```python
+# Tuple as key ✅
+table = {(1, 2): ""A"", (3, 4): ""B""}
+
+# List as key ❌
+# table = {[1, 2]: ""A""}  → TypeError: unhashable type: 'list'
+```
+
+## Other Differences
+
+```python
+# Tuple unpacking (works for both, but idiomatic"
+M02,moderate,streaming,qwen/qwen3.8-27b,180.5,16627.16,4.71,18454.6,140.52,16953.53,252,"# REST APIs vs. SOAP: Key Advantages of REST
+
+## 1. Simplicity
+- REST uses standard HTTP methods (`GET`, `POST`, `PUT`, `DELETE`)
+- No need for custom headers or the verbose SOAP envelope
+- Intuitive URL structure (e.g., `/api/users/42`)
+
+## 2. Lighter Payloads
+- No mandatory XML envelope or namespaces
+- Messages are typically much smaller, reducing bandwidth usage
+
+## 3. Performance
+- Less parsing overhead (JSON vs. XML)
+- Simpler request/response cycle → faster round trips
+- Better suited for high-throughput, low-latency scenarios
+
+## 4. Caching
+- HTTP-native caching headers (`Cache-Control`, `ETag`) work naturally
+- SOAP messages are treated as opaque payloads by default, making caching more difficult
+
+## 5. Broad Client Support
+- Works out-of-the-box with browsers, mobile devices, and lightweight clients
+- No need for SDKs or client stubs generated from WSDL
+
+## 6. Flexible Data Formats
+- JSON is the de facto standard (though XML, YAML, etc. are possible)
+- SOAP is locked into XML
+
+## 7. Easier to Develop & Debug
+- Tools like `curl`, Postman, or a browser tab work directly
+- No need to understand WSDL, WS-Security, WS-ReliableMessaging, etc.
+
+## 8. Stateless Scaling
+- No session management required
+- Horizontal scaling is straightforward since any server can handle any request
+
+---
+
+## When SOAP Still Makes Sense
+
+| Use Case | Reason |
+|----------|--------|
+| ACID transactions | WS-Transaction provides distributed transaction support |
+| Strict security requirements | WS-Security supports message-level encryption, digital signatures |
+| Legacy enterprise integrations | Many legacy systems (SAP,"
+M03,moderate,streaming,qwen/qwen3.8-27b,180.67,507.03,5.89,2344.58,140.68,890.51,185,"# Garbage Collection in High-Level Languages
+
+## The Core Problem
+
+In languages like C/C++, the programmer manually allocates (`malloc`/`new`) and frees (`free`/`delete`) memory. In languages like Java, Python, C#, and Rust (via ownership), the runtime automatically reclaims memory that is no longer in use. The fundamental question GC must answer is:
+
+> **Which objects are still reachable from the program's roots (stack variables, globals, registers)?**
+
+Anything unreachable is ""garbage"" and can be reclaimed.
+
+---
+
+## Major Strategies
+
+### 1. Reference Counting
+
+Each object holds a counter of how many references point to it. When the count hits zero, the object is freed immediately.
+
+- **Pros:** No pauses, deterministic deallocation.
+- **Cons:** Can't handle cycles (A → B → A), per-reference overhead, poor cache locality.
+- **Used in:** CPython (for some objects), Objective-C, Swift (ARC), COM.
+
+### 2. Tracing GC (Mark & Sweep)
+
+The workhorse of most GC languages. Operates in phases:
+
+```
+┌─────────────────────────────────────────────────────┐
+│  MARK PHASE                                         │
+│  Start from root set → follow all references        │
+│  → mark every reachable object as ""alive""           │
+├─────────────────────────────────────────────────────┤
+│  CLEANUP PHASE                                      │
+│  Walk the heap"
+M04,moderate,streaming,qwen/qwen3.8-27b,180.9,24021.11,2.09,24220.37,140.39,24379.43,68,"## Example: Real-Time Session Token Validation
+
+Imagine you're building an authentication layer for a high-traffic API. Millions of requests per second arrive, each carrying a session token, and every single one must be validated: *does this token exist in the active session store?*
+
+### Why a Hash Map Wins Here
+
+| Concern | Hash Map | Balanced BST |
+|---|---|---|
+| **Point lookup** | O(1) average | O(log"
+M05,moderate,streaming,qwen/qwen3.8-27b,180.26,23487.68,4.02,25210.64,140.3,23861.65,284,"# Overfitting in Machine Learning
+
+## What It Is
+
+Overfitting occurs when a model learns the training data **too well** — it captures noise, outliers, and spurious correlations rather than the true underlying pattern. It performs excellently on training data but poorly on unseen data.
+
+A simple analogy: a student who memorizes the exact wording of every exam question instead of understanding the concepts. They ace the practice test but fail the real one.
+
+## How to Detect It
+
+- Training accuracy/loss is very good, but validation/test accuracy/loss is significantly worse
+- The gap between training and validation performance widens as training progresses
+- The model is too complex relative to the amount of data (high variance)
+
+## Prevention Techniques
+
+### 1. **Regularization**
+   - **L1 (Lasso)** — encourages sparsity, can zero out weights
+   - **L2 (Ridge)** — shrinks weights proportionally
+   - **Elastic Net** — combination of both
+   - Adds a penalty to the loss function for large parameter values
+
+### 2. **Early Stopping**
+   - Monitor validation loss during training
+   - Stop training when validation loss starts increasing
+
+### 3. **Dropout** (neural networks)
+   - Randomly zero out a fraction of neurons during training
+   - Forces the network to learn redundant representations
+
+### 4. **Data Augmentation**
+   - Generate additional training examples (rotations, flips, noise, etc.)
+   - Effectively increases dataset size and diversity
+
+### 5. **More Data**
+   - The most direct solution — more data makes patterns more robust
+
+### 6. **Simpler Models**
+   - Reduce the number of parameters (fewer layers, fewer features)
+   - Balance model complexity against data size
+
+### 7. **Cross-Validation**
+   - k-fold CV gives a more reliable estimate of generalization performance
+   - Helps choose hyperparameters without overfitting to a single validation split
+
+### 8"
+M06,moderate,streaming,qwen/qwen3.8-27b,181.09,22468.05,5.7,24909.14,140.62,22849.01,315,"# ACID Properties in Database Management Systems
+
+ACID is a set of four properties that guarantee reliability and data integrity in database transactions. A ""transaction"" is a logical unit of work — a sequence of operations that must succeed completely or fail completely.
+
+## **A — Atomicity**
+
+*""All or nothing.""*
+
+A transaction is treated as a single, indivisible unit. Either **all** of its operations complete successfully, or **none** of them do. If any part fails, the entire transaction is rolled back, and the database returns to its state before the transaction began.
+
+> **Example:** Transferring $100 from Account A to Account B. The debit and credit must both happen. If the credit fails after the debit succeeds, the system must undo the debit.
+
+## **C — Consistency**
+
+*""From one valid state to another.""*
+
+A transaction must transform the database from one **valid state** to another **valid state**, respecting all defined constraints (primary keys, foreign keys, NOT NULL, check constraints, etc.). No transaction should ever leave the database in a corrupted or inconsistent state.
+
+> **Example:** If a schema rule states that a balance must never be negative, a transaction that would make it negative is rejected or rolled back.
+
+## **I — Isolation**
+
+*""Concurrent transactions don't interfere.""*
+
+When multiple transactions execute simultaneously, each must be **unaware** of the intermediate states of the others. The end result should be the same as if the transactions had run one after another (serially). This prevents issues like dirty reads, lost updates, and phantom reads.
+
+> **Example:** Two users both read a product price as $50, both try to purchase the last unit. Isolation ensures the second user sees that the first already bought it, rather than both succeeding.
+
+## **D — Durability**
+
+*""If it's committed, it's permanent.""*
+
+Once a transaction has been **committed**, its results are permanently recorded and will survive any subsequent system failure (crash, power loss"
+M07,moderate,streaming,qwen/qwen3.8-27b,180.75,21782.58,5.38,23295.12,140.89,22140.99,207,"# Why Split Data into Training, Validation, and Test Sets?
+
+## The Core Problem
+
+We want to build a model that **generalizes** to unseen data. But we can't just train on everything and hope for the best — we need ways to make decisions *during* development without contaminating our final performance estimate.
+
+## The Role of Each Set
+
+| Set | Purpose | When it's used |
+|-----|---------|---------------|
+| **Training** | The model learns from this (weights are updated) | During training |
+| **Validation** | Guides decisions *during* development | Between training runs |
+| **Test** | Provides an unbiased estimate of real-world performance | Once, at the very end |
+
+## Why Not Just Two Sets (Train + Test)?
+
+This is the key question. If you only had a train/test split, you'd face a dilemma:
+
+- How do you choose hyperparameters (learning rate, model depth, regularization)?
+- How do you decide when to stop training (early stopping)?
+- How do you pick between two candidate architectures?
+
+If you use the **test set** to answer those questions, you've effectively ""leaked"" information from it into your model selection process. Your test score is no longer an honest estimate of generalization — it's optimistically biased.
+
+The **validation set**"
+M08,moderate,streaming,qwen/qwen3.8-27b,180.46,22552.0,6.15,25026.35,140.44,22882.07,253,"# Synchronous vs. Asynchronous Execution
+
+## Core Distinction
+
+| | Synchronous | Asynchronous |
+|---|---|---|
+| **Execution model** | Sequential — each task completes before the next begins | Concurrent — the next task can begin before the first completes |
+| **Blocking?** | Yes — the caller is *blocked* until a result is returned | No — the caller is *not* blocked; a result arrives later (via callback, Promise, event loop, etc.) |
+| **Mental model** | ""Do A. Wait. Do B. Wait. Do C."" | ""Start A. Do B. Do C. When A finishes, handle it."" |
+
+## A Simple Analogy
+
+- **Synchronous:** You call a restaurant, place an order, and *stand on the phone* until the food is ready. You cannot do anything else.
+- **Asynchronous:** You place an order, hang up, and go to the gym. The restaurant calls *you* when the food is ready.
+
+## Code Example (JavaScript)
+
+**Synchronous (blocking):**
+```javascript
+// The entire program halts here until the file is read
+const data = fs.readFileSync(""file.txt"");
+console.log(""Done reading:"", data);
+```
+
+**Asynchronous (non-blocking):**
+```javascript
+// The program continues immediately; ""handle"" runs later when the file is ready
+fs.readFile(""file.txt"", (err, data) => {
+  console.log(""Done reading:"", data);
+});
+console.log(""This runs before the file is read!"");
+```
+
+## Why It Matters
+
+1. **Throughput** — If a task involves I/O (network, disk, database), synchronous code wastes CPU time waiting. Asynchronous allows that time to be used for other work.
+2. **Responsiveness** — In UI apps or servers, synchronous I/O can freeze the interface"
+M09,moderate,streaming,qwen/qwen3.8-27b,180.88,21545.34,5.0,23416.43,140.44,21915.68,211,"# How Quantization Reduces LLM Memory Footprint
+
+## Core Idea
+
+Quantization reduces the **precision** (number of bits) used to represent model weights and activations. A model's memory footprint is dominated by its parameter count × bytes per parameter.
+
+## The Math
+
+A model with *N* parameters requires approximately:
+
+```
+Memory (bytes) = N × bytes_per_parameter
+```
+
+| Precision | Bytes/param | 7B model | 70B model |
+|-----------|-------------|----------|-----------|
+| FP32 | 4 | 28 GB | 280 GB |
+| FP16 / BF16 | 2 | 14 GB | 140 GB |
+| INT8 | 1 | 7 GB | 70 GB |
+| INT4 | 0.5 | 3.5 GB | 35 GB |
+| INT2 | 0.25 | ~1.75 GB | ~17.5 GB |
+
+Just dropping from FP16 → INT8 halves memory. FP16 → INT4 quarters it.
+
+## How It Works Mechanically
+
+### 1. Weight Quantization (Post-Training, e.g., GPTQ, AWQ)
+
+```
+# Conceptual: mapping float weights to integers
+scale = max(|w|) / 2^(b-1) - ε
+w_int = round(w / scale)
+```
+
+- Original FP16 weights are mapped to a smaller integer grid (e.g., {-8, -7, ..., 7} for 4-bit).
+- A small **scale factor** (and sometimes a zero-point/offset) per tensor or per group of weights is stored.
+- At inference"
+M10,moderate,streaming,qwen/qwen3.8-27b,180.12,21489.63,4.73,23508.17,140.53,21881.35,285,"## The Role of an Index in Speeding Up SQL Queries
+
+### Core Idea
+
+An index is a separate data structure (typically a **B-tree**) that maintains a sorted reference to the rows in a table. Instead of scanning every row to find a match, the database can use the index to **jump directly** to the relevant row(s).
+
+### Without an Index (Full Table Scan)
+
+```
+SELECT * FROM employees WHERE email = 'jane@example.com';
+```
+
+The engine reads **every row** sequentially → **O(n)** complexity.
+
+### With an Index
+
+```sql
+CREATE INDEX idx_emp_email ON employees(email);
+```
+
+The engine traverses the B-tree in **O(log n)** steps to locate the row, then fetches it.
+
+### Key Points
+
+| Aspect | Detail |
+|--------|--------|
+| **Structure** | Usually a B-tree (or B+ tree); some engines use hash indexes for equality lookups. |
+| **Covering index** | If the index itself contains the requested columns, the query is answered without touching the table at all. |
+| **Range queries** | B-trees make `BETWEEN`, `<`, `>=` scans efficient over the relevant slice. |
+| **JOINs / ORDER BY** | Indexes on foreign keys or sort columns avoid expensive sort or nested-loop operations. |
+| **Costs & trade-offs** | • Extra **storage** — each index is a full copy of one or more columns. • **Slower writes** — `INSERT`, `UPDATE`, `DELETE` must also update every relevant index. • **Maintenance overhead** (page splits, rebalancing). |
+
+### When an Index Helps vs. Hurts
+
+- **Helps** — filtering on selective columns, lookups, range scans, joins, sorts.
+- **Hurts** — low-selectivity columns (e.g., a `gender` column with 2 values), tables with very high write volume, or when the query planner ignores it and pays no penalty ("
+C01,complex,streaming,qwen/qwen3.8-27b,180.7,23292.71,2.0,23339.24,140.79,23660.74,11,"# Real-Time AI Voice Interviewer Architecture
+
+## System Overview
+
+```
+┌────────────────────────────────────────────────────────────────"
+C02,complex,streaming,qwen/qwen3.8-27b,180.61,0.0,0.0,24196.63,0.0,0.0,0,
+C03,complex,streaming,qwen/qwen3.8-27b,180.55,23946.66,5.95,25029.7,140.42,24315.11,108,"# Debugging a Sudden p99 Latency Spike: STT → LLM → Streaming TTS
+
+## 0. Frame the Problem Before Touching Anything
+
+First, pin down the *shape* of the spike:
+
+| Question | Why it matters |
+|----------|---------------|
+| When did it start (exact timestamp)? | Correlate with deploys, traffic shifts, autoscale events |
+| Which service's p99 moved, or is it an end-to-end measurement? | Narrows the search space immediately |
+| Is it p95 too, or *only* p99? | p99-only → long tail (queuing, GC, cold starts). p50+p99 → systemic |
+| Is it sustained or a one-off blip? | Sustained = resource/capacity. Blip = event (deploy"
+C04,complex,streaming,qwen/qwen3.8-27b,180.62,22978.98,3.61,23434.44,140.18,23304.08,81,"# RAG vs. Fine-Tuning for Domain-Specific Agents with Changing Data
+
+## The Core Tension
+
+The critical constraint here is **frequently changing data**. This single fact heavily biases the comparison, but it's not the whole story. The two techniques solve *different problems*:
+
+| Dimension | RAG | Fine-Tuning |
+|-----------|-----|-------------|
+| **What it teaches** | *What* to say (facts, data, policies) | *How* to say it (style, format, reasoning) |
+| **Knowledge lifecycle** | Update the index → immediately live | Ret"
+C05,complex,streaming,qwen/qwen3.8-27b,180.6,0.0,0.0,25095.66,0.0,0.0,0,
+C06,complex,streaming,qwen/qwen3.8-27b,180.25,21901.24,4.13,22745.25,140.55,22318.39,125,"# The VAD / Endpointing Trade-off in Conversational Systems
+
+## The Two Layers
+
+**Voice Activity Detection (VAD)** operates at the frame level — typically every 20–30 ms — and classifies each window as ""speech"" or ""no speech."" It's a binary, low-level classifier.
+
+**Endpointing** operates one level up: it decides that a *turn* has ended, not merely that a gap in phonation has occurred. A human says ""I went to the store, [0.8s pause] and I bought some milk."" The gap is not an endpoint. A system must distinguish *within-utterance pauses* from *turn-completion pauses.*
+
+The thresholds governing both layers are where the trade-off lives.
+
+## The Trade-off Visualized
+
+```
+Aggressive endpointing                          Conservative endpointing
+(interrupts early)                              (waits too long)
+
+User: ""I was thinking about..."" [pause]
+System: """
+C07,complex,streaming,qwen/qwen3.8-27b,181.15,0.0,0.0,24259.32,0.0,0.0,0,
+C08,complex,streaming,qwen/qwen3.8-27b,180.49,23119.97,4.61,23677.42,140.58,23570.03,82,"# Evaluating Real-Time Voice Agents with LLM-as-a-Judge
+
+This is a hard problem because you're inheriting **two layers of bias simultaneously**: the biases of LLM judges in general, plus the added difficulty that voice introduces (latency, turn-taking, prosody, interruptions) which most judging rubrics were never designed to capture.
+
+---
+
+## 1. Design a Rubric That Matches the Modality
+
+The first source of ""bias"" isn't in the judge — it's in the rubric itself. If you use a text-evaluation rubric on a voice transcript"
+C09,complex,streaming,qwen/qwen3.8-27b,180.25,0.0,0.0,24329.53,0.0,0.0,0,
+C10,complex,streaming,qwen/qwen3.8-27b,180.39,0.0,0.0,23302.75,0.0,0.0,0,

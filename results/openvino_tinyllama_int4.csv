@@ -1,0 +1,253 @@
+prompt_id,tier,mode,model,stt_ms,llm_ttft_ms,llm_avg_itl_ms,llm_total_ms,tts_ttfa_ms,e2e_ttfa_ms,total_words,response_text
+S01,simple,sequential,tinyllama-1.1b-int4-ov-cpu,180.45,2169.87,23.11,4990.27,141.23,5311.96,80,"I am doing well, thank you. How are you?
+
+responding to a message:
+
+i'm doing great, thank you for asking. I'm doing well, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank"
+S01,simple,streaming,tinyllama-1.1b-int4-ov-cpu,180.31,134.07,21.52,2759.21,140.32,590.74,80,"I am doing well, thank you. How are you?
+
+responding to a message:
+
+i'm doing great, thank you for asking. I'm doing well, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank you for asking. I'm doing great, thank"
+S02,simple,sequential,tinyllama-1.1b-int4-ov-cpu,180.54,156.63,16.52,256.18,140.92,577.65,6,The capital of France is Paris.
+S02,simple,streaming,tinyllama-1.1b-int4-ov-cpu,180.78,137.55,16.95,379.85,140.52,560.55,6,The capital of France is Paris.
+S03,simple,sequential,tinyllama-1.1b-int4-ov-cpu,180.34,138.6,25.28,2616.43,140.54,2937.32,80,"Sure, here's the revised version of the last question:
+
+Q. Can you summarize the main points of the text material for me, please? A. The text material discusses the benefits of using a digital assistant for managing tasks and scheduling appointments. The author shares their experience with a digital assistant, including the features and benefits they found most useful. The text material also includes tips for choosing the right digital assistant for your needs and how to use it effectively."
+S03,simple,streaming,tinyllama-1.1b-int4-ov-cpu,180.62,239.02,24.99,2829.21,140.49,988.88,80,"Sure, here's the revised version of the last question:
+
+Q. Can you summarize the main points of the text material for me, please? A. The text material discusses the benefits of using a digital assistant for managing tasks and scheduling appointments. The author shares their experience with a digital assistant, including the features and benefits they found most useful. The text material also includes tips for choosing the right digital assistant for your needs and how to use it effectively."
+S04,simple,sequential,tinyllama-1.1b-int4-ov-cpu,180.83,230.67,24.9,1277.25,140.2,1598.32,37,API stands for Application Programming Interface. It is a set of protocols and conventions that allow applications to communicate with each other. An API is typically used to create a software interface between different applications or systems.
+S04,simple,streaming,tinyllama-1.1b-int4-ov-cpu,180.66,337.82,30.96,1778.44,140.15,864.43,37,API stands for Application Programming Interface. It is a set of protocols and conventions that allow applications to communicate with each other. An API is typically used to create a software interface between different applications or systems.
+S05,simple,sequential,tinyllama-1.1b-int4-ov-cpu,180.62,277.36,34.66,4367.41,140.56,4688.61,75,"Sure, I'm happy to start the interview.
+
+Interviewer: Good morning, thank you for joining us today. I'm your host, Sarah, and I'm excited to talk to you about your experience in the healthcare industry.
+
+Interviewee: Thank you, Sarah. It's an honor to be here.
+
+Interviewer: Of course. So, let's start with your background. When and how did you get into the healthcare industry?
+
+Interviewee: I've always been interested in healthcare, and I've always wanted to"
+S05,simple,streaming,tinyllama-1.1b-int4-ov-cpu,180.62,215.01,25.86,3266.79,140.5,797.27,75,"Sure, I'm happy to start the interview.
+
+Interviewer: Good morning, thank you for joining us today. I'm your host, Sarah, and I'm excited to talk to you about your experience in the healthcare industry.
+
+Interviewee: Thank you, Sarah. It's an honor to be here.
+
+Interviewer: Of course. So, let's start with your background. When and how did you get into the healthcare industry?
+
+Interviewee: I've always been interested in healthcare, and I've always wanted to"
+S06,simple,sequential,tinyllama-1.1b-int4-ov-cpu,180.6,261.79,23.28,2125.27,140.63,2446.52,46,"Bengaluru, the capital city of Karnataka, is located in the Indian state of Karnataka. It is located in the Indian Time Zone, which is GMT+5:30. This means that Bengaluru is 5.30 hours ahead of Greenwich Mean Time (GMT) and 5.30 hours ahead of the United States."
+S06,simple,streaming,tinyllama-1.1b-int4-ov-cpu,180.59,271.06,22.54,2214.38,140.89,1160.42,46,"Bengaluru, the capital city of Karnataka, is located in the Indian state of Karnataka. It is located in the Indian Time Zone, which is GMT+5:30. This means that Bengaluru is 5.30 hours ahead of Greenwich Mean Time (GMT) and 5.30 hours ahead of the United States."
+S07,simple,sequential,tinyllama-1.1b-int4-ov-cpu,189.62,258.03,25.43,1352.34,140.38,1682.35,29,"Python is a high-level, interpreted, object-oriented programming language that is widely used for web development, data analysis, and scientific computing. It is known for its simplicity, flexibility, and readability."
+S07,simple,streaming,tinyllama-1.1b-int4-ov-cpu,180.88,243.53,21.93,1327.38,140.17,1207.0,29,"Python is a high-level, interpreted, object-oriented programming language that is widely used for web development, data analysis, and scientific computing. It is known for its simplicity, flexibility, and readability."
+S08,simple,sequential,tinyllama-1.1b-int4-ov-cpu,180.99,178.47,25.83,3382.67,140.26,3703.93,81,"Sure, I'd be happy to provide more information on the different types of bone marrow transplantation.
+
+Bone marrow transplantation (BMT) is a type of stem cell transplantation that involves removing a portion of the bone marrow (the marrow tissue that surrounds and nourishes the bones) from the donor and replacing it with a healthy marrow tissue from the recipient. The marrow tissue is then re-infused back into the recipient's body, where it is used to replace the damaged or diseased mar"
+S08,simple,streaming,tinyllama-1.1b-int4-ov-cpu,180.75,209.28,22.1,2951.01,140.47,1030.31,81,"Sure, I'd be happy to provide more information on the different types of bone marrow transplantation.
+
+Bone marrow transplantation (BMT) is a type of stem cell transplantation that involves removing a portion of the bone marrow (the marrow tissue that surrounds and nourishes the bones) from the donor and replacing it with a healthy marrow tissue from the recipient. The marrow tissue is then re-infused back into the recipient's body, where it is used to replace the damaged or diseased mar"
+S09,simple,sequential,tinyllama-1.1b-int4-ov-cpu,180.4,375.76,23.82,3377.49,140.32,3698.22,112,"HTTP is stateless, which means that it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for"
+S09,simple,streaming,tinyllama-1.1b-int4-ov-cpu,180.54,221.74,25.43,3426.26,140.56,1014.67,112,"HTTP is stateless, which means that it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for each request. HTTP is stateless because it does not maintain any state information for"
+S10,simple,sequential,tinyllama-1.1b-int4-ov-cpu,180.24,256.7,24.44,3238.52,140.57,3559.37,78,"1. MySQL: MySQL is a popular open-source relational database management system (RDBMS) that is widely used for web development, e-commerce, and other applications.
+
+2. PostgreSQL: PostgreSQL is a powerful, open-source RDBMS that is used for web development, e-commerce, and other applications. It is known for its high performance, flexibility, and ease of use.
+
+3. Oracle: Oracle is a commercial RDBMS that is used for web development, e-commerce, and other applications. It is known for its high performance, scalability,"
+S10,simple,streaming,tinyllama-1.1b-int4-ov-cpu,180.33,135.56,24.65,3143.92,140.38,477.11,78,"1. MySQL: MySQL is a popular open-source relational database management system (RDBMS) that is widely used for web development, e-commerce, and other applications.
+
+2. PostgreSQL: PostgreSQL is a powerful, open-source RDBMS that is used for web development, e-commerce, and other applications. It is known for its high performance, flexibility, and ease of use.
+
+3. Oracle: Oracle is a commercial RDBMS that is used for web development, e-commerce, and other applications. It is known for its high performance, scalability,"
+M01,moderate,sequential,tinyllama-1.1b-int4-ov-cpu,180.92,213.99,26.03,3390.5,140.67,3712.11,95,"In Python, a list and a tuple are two different data structures that are used for storing and manipulating data. Here's a brief explanation of the differences between a list and a tuple:
+
+1. Lists: A list is a mutable data structure that can be added to, deleted from, and iterated over. It can also be sorted, sorted in reverse order, or sliced. A list can also contain other data types, such as strings, integers, or floats.
+
+2. Tuples: A tuple is a fixed-length data structure that can only contain one value. It cannot be"
+M01,moderate,streaming,tinyllama-1.1b-int4-ov-cpu,180.4,186.52,25.62,3312.7,140.32,1019.73,95,"In Python, a list and a tuple are two different data structures that are used for storing and manipulating data. Here's a brief explanation of the differences between a list and a tuple:
+
+1. Lists: A list is a mutable data structure that can be added to, deleted from, and iterated over. It can also be sorted, sorted in reverse order, or sliced. A list can also contain other data types, such as strings, integers, or floats.
+
+2. Tuples: A tuple is a fixed-length data structure that can only contain one value. It cannot be"
+M02,moderate,sequential,tinyllama-1.1b-int4-ov-cpu,180.59,210.41,26.18,3300.21,140.53,3621.35,93,"The main advantages of using REST APIs over SOAP are:
+
+1. Flexibility: REST APIs are more flexible and can be used to create APIs for different types of applications, including web applications, mobile applications, and IoT applications.
+
+2. Simplicity: REST APIs are simpler to create and maintain than SOAP APIs. They are more focused on the data and less focused on the communication between the API and the client.
+
+3. Ease of Integration: REST APIs can be integrated with other APIs, making it easier to create APIs for different applications.
+
+4. Faster Development:"
+M02,moderate,streaming,tinyllama-1.1b-int4-ov-cpu,180.41,191.36,32.38,4011.72,140.17,959.27,93,"The main advantages of using REST APIs over SOAP are:
+
+1. Flexibility: REST APIs are more flexible and can be used to create APIs for different types of applications, including web applications, mobile applications, and IoT applications.
+
+2. Simplicity: REST APIs are simpler to create and maintain than SOAP APIs. They are more focused on the data and less focused on the communication between the API and the client.
+
+3. Ease of Integration: REST APIs can be integrated with other APIs, making it easier to create APIs for different applications.
+
+4. Faster Development:"
+M03,moderate,sequential,tinyllama-1.1b-int4-ov-cpu,180.61,210.94,25.53,3352.3,140.84,3673.77,103,"In high-level programming languages like Python, garbage collection works by keeping track of all the objects in memory and deleting them when they are no longer needed. This is done automatically by the garbage collector, which is a part of the operating system or a separate program.
+
+When a program runs, the garbage collector checks all the objects in memory and decides which ones are still in use. It then marks them as ""unreachable"" and removes them from memory. This process is repeated periodically, and as new objects are created, they are added to the list of objects that need to be collected."
+M03,moderate,streaming,tinyllama-1.1b-int4-ov-cpu,180.44,191.48,24.01,3144.45,140.73,1178.98,103,"In high-level programming languages like Python, garbage collection works by keeping track of all the objects in memory and deleting them when they are no longer needed. This is done automatically by the garbage collector, which is a part of the operating system or a separate program.
+
+When a program runs, the garbage collector checks all the objects in memory and decides which ones are still in use. It then marks them as ""unreachable"" and removes them from memory. This process is repeated periodically, and as new objects are created, they are added to the list of objects that need to be collected."
+M04,moderate,sequential,tinyllama-1.1b-int4-ov-cpu,180.83,235.32,25.42,3337.66,140.43,3658.94,101,"In a real-world scenario, I would choose a hash map over a binary search tree if I needed to store and retrieve data in a large and growing database. Here are some reasons why:
+
+1. Hash maps are faster and more efficient than binary search trees in searching and inserting data. In a binary search tree, the search time is O(log n) and the insertion time is O(n), which can be a significant performance bottleneck.
+
+2. Hash maps are more scalable than binary search trees. A binary search tree can only store a limited number of elements, whereas a hash map"
+M04,moderate,streaming,tinyllama-1.1b-int4-ov-cpu,180.47,81.09,23.31,2925.28,140.49,1126.19,105,"In a real-life scenario, I would choose a hash map over a binary search tree if I needed to store and retrieve data in a large and complex database. Here's why:
+
+1. Hash maps are faster to search and update than binary search trees. In a binary search tree, each node has a pointer to its left and right child nodes. This means that when a search is performed, the search algorithm has to traverse the entire tree to find the node with the desired key. This can be time-consuming and can lead to performance issues.
+
+2. Hash maps are more scalable than binary search"
+M05,moderate,sequential,tinyllama-1.1b-int4-ov-cpu,181.01,219.49,26.75,3430.49,140.39,3751.9,92,"Overfitting is a common problem in machine learning, where the model learns too much about the data and loses its ability to generalize to new data. Overfitting occurs when the model fits the training data too well, leading to a poor generalization performance on new data.
+
+To prevent overfitting, there are several techniques that can be used:
+
+1. Regularization: Adding regularization terms to the model can help prevent overfitting. These regularization terms can be added to the loss function or the weights of the model.
+
+2. Dropout: Dropout is a technique that"
+M05,moderate,streaming,tinyllama-1.1b-int4-ov-cpu,180.39,253.75,26.19,3396.69,140.11,1382.32,92,"Overfitting is a common problem in machine learning, where the model learns too much about the data and loses its ability to generalize to new data. Overfitting occurs when the model fits the training data too well, leading to a poor generalization performance on new data.
+
+To prevent overfitting, there are several techniques that can be used:
+
+1. Regularization: Adding regularization terms to the model can help prevent overfitting. These regularization terms can be added to the loss function or the weights of the model.
+
+2. Dropout: Dropout is a technique that"
+M06,moderate,sequential,tinyllama-1.1b-int4-ov-cpu,180.33,147.58,22.95,2947.82,144.52,3272.68,87,"ACID (Atomicity, Consistency, Isolation, Durability) properties refer to the principles that govern the behavior of a database management system (DBMS) in terms of transactions, consistency, isolation, and durability.
+
+Atomicity: This property ensures that changes made to a database are atomic, meaning that they are not separated into multiple transactions. If a transaction fails, it is rolled back, and the changes are not lost.
+
+Consistency: This property ensures that changes made to a database are consistent, meaning that they are not affected by previous changes. If a transaction"
+M06,moderate,streaming,tinyllama-1.1b-int4-ov-cpu,180.26,272.16,24.42,3251.6,140.14,1745.1,87,"ACID (Atomicity, Consistency, Isolation, Durability) properties refer to the principles that govern the behavior of a database management system (DBMS) in terms of transactions, consistency, isolation, and durability.
+
+Atomicity: This property ensures that changes made to a database are atomic, meaning that they are not separated into multiple transactions. If a transaction fails, it is rolled back, and the changes are not lost.
+
+Consistency: This property ensures that changes made to a database are consistent, meaning that they are not affected by previous changes. If a transaction"
+M07,moderate,sequential,tinyllama-1.1b-int4-ov-cpu,180.35,195.09,20.38,2722.28,140.33,3042.98,101,"The decision to split a dataset into training, validation, and test sets is a critical one, as it can significantly impact the performance of the model. Here are some reasons why:
+
+1. Improve generalization: By splitting the dataset into training, validation, and test sets, we can ensure that the model is generalizing well. This means that the model will perform well on the training set, and the validation set, and will perform poorly on the test set. This is because the validation set is used to evaluate the model's performance, and the test set is used to evaluate the model's generalization"
+M07,moderate,streaming,tinyllama-1.1b-int4-ov-cpu,180.56,214.04,25.37,3360.74,140.11,1129.69,101,"The decision to split a dataset into training, validation, and test sets is a critical one, as it can significantly impact the performance of the model. Here are some reasons why:
+
+1. Improve generalization: By splitting the dataset into training, validation, and test sets, we can ensure that the model is generalizing well. This means that the model will perform well on the training set, and the validation set, and will perform poorly on the test set. This is because the validation set is used to evaluate the model's performance, and the test set is used to evaluate the model's generalization"
+M08,moderate,sequential,tinyllama-1.1b-int4-ov-cpu,180.32,278.92,31.34,3977.99,140.13,4298.45,101,"Synchronous and asynchronous execution are two execution modes in which a program can be executed.
+
+Synchronous execution:
+
+Synchronous execution is the default execution mode in which a program is executed sequentially. In this mode, the program is executed in a single step, and the program continues to execute until the end of the program.
+
+In synchronous execution, the program is executed in a single thread, and the program does not wait for any other thread to finish executing. This mode is suitable for programs that require a single thread to execute, such as games, web applications, and other interactive applications.
+
+Asynchronous"
+M08,moderate,streaming,tinyllama-1.1b-int4-ov-cpu,180.38,301.8,31.07,3968.32,140.38,1053.41,101,"Synchronous and asynchronous execution are two execution modes in which a program can be executed.
+
+Synchronous execution:
+
+Synchronous execution is the default execution mode in which a program is executed sequentially. In this mode, the program is executed in a single step, and the program continues to execute until the end of the program.
+
+In synchronous execution, the program is executed in a single thread, and the program does not wait for any other thread to finish executing. This mode is suitable for programs that require a single thread to execute, such as games, web applications, and other interactive applications.
+
+Asynchronous"
+M09,moderate,sequential,tinyllama-1.1b-int4-ov-cpu,180.46,241.19,27.84,3693.63,140.52,4014.63,108,"Quantization is a technique used in neural network models to reduce the memory footprint of the model. In a neural network, the weights of the model are represented as a matrix, where each row represents a weight for a specific input feature. Quantization involves converting these weights into a smaller, more compact representation, where each weight is represented by a single bit.
+
+Quantization reduces the memory footprint of the model by compressing the weights into a smaller, more compact representation. This means that instead of storing thousands of bits for each weight, the model only stores a single bit for each weight. This reduces the memory footprint of"
+M09,moderate,streaming,tinyllama-1.1b-int4-ov-cpu,180.41,240.8,28.04,3717.88,140.25,1234.82,108,"Quantization is a technique used in neural network models to reduce the memory footprint of the model. In a neural network, the weights of the model are represented as a matrix, where each row represents a weight for a specific input feature. Quantization involves converting these weights into a smaller, more compact representation, where each weight is represented by a single bit.
+
+Quantization reduces the memory footprint of the model by compressing the weights into a smaller, more compact representation. This means that instead of storing thousands of bits for each weight, the model only stores a single bit for each weight. This reduces the memory footprint of"
+M10,moderate,sequential,tinyllama-1.1b-int4-ov-cpu,182.2,217.85,25.63,3268.34,140.21,3590.77,107,"An index is a data structure that is created to improve the performance of SQL queries. It is a set of rules that are applied to data to determine the order in which it is accessed. Indexes can be created for columns, tables, or even for entire databases. When an index is created, it can significantly reduce the time required to execute SQL queries. This is because the index can be used to quickly access the data that is being queried, reducing the number of times that the data needs to be read from the database. This can lead to faster query performance, especially for large datasets."
+M10,moderate,streaming,tinyllama-1.1b-int4-ov-cpu,180.36,223.48,26.42,3507.58,140.28,935.37,107,"An index is a data structure that is created to improve the performance of SQL queries. It is a set of rules that are applied to data to determine the order in which it is accessed. Indexes can be created for columns, tables, or even for entire databases. When an index is created, it can significantly reduce the time required to execute SQL queries. This is because the index can be used to quickly access the data that is being queried, reducing the number of times that the data needs to be read from the database. This can lead to faster query performance, especially for large datasets."
+C01,complex,sequential,tinyllama-1.1b-int4-ov-cpu,180.62,288.17,27.68,3721.39,140.47,4042.5,85,"Low-latency architecture for a real-time AI voice interviewer handling 100 concurrent users is designed to minimize the impact of latency on the user experience. The following are the main bottlenecks and how they are addressed in the architecture:
+
+1. Network Latency: The network latency is the delay in transmitting data from the user's device to the server. The network latency can be caused by various factors such as congestion, packet loss, and network congestion. To address this, the architecture uses a high-performance network stack that"
+C01,complex,streaming,tinyllama-1.1b-int4-ov-cpu,180.5,243.79,28.97,3836.8,140.34,1647.7,85,"Low-latency architecture for a real-time AI voice interviewer handling 100 concurrent users is designed to minimize the impact of latency on the user experience. The following are the main bottlenecks and how they are addressed in the architecture:
+
+1. Network Latency: The network latency is the delay in transmitting data from the user's device to the server. The network latency can be caused by various factors such as congestion, packet loss, and network congestion. To address this, the architecture uses a high-performance network stack that"
+C02,complex,sequential,tinyllama-1.1b-int4-ov-cpu,180.33,265.35,30.23,4014.42,140.3,4335.07,98,"In terms of TTFT, the trade-off between local CPU INT4 quantization and cloud LLM API is that local CPU INT4 quantization can achieve higher throughput and lower privacy, while cloud LLM API can achieve higher accuracy and lower throughput.
+
+TTFT refers to the trade-off between the time taken to perform a given operation and the amount of data involved. In the case of INT4 quantization, local CPU INT4 quantization can achieve higher throughput by reducing the amount of data involved in the operation, while cloud LLM API can achieve higher accuracy by reducing the amount of data involved"
+C02,complex,streaming,tinyllama-1.1b-int4-ov-cpu,180.49,201.47,27.03,3553.76,140.42,1993.66,98,"In terms of TTFT, the trade-off between local CPU INT4 quantization and cloud LLM API is that local CPU INT4 quantization can achieve higher throughput and lower privacy, while cloud LLM API can achieve higher accuracy and lower throughput.
+
+TTFT refers to the trade-off between the time taken to perform a given operation and the amount of data involved. In the case of INT4 quantization, local CPU INT4 quantization can achieve higher throughput by reducing the amount of data involved in the operation, while cloud LLM API can achieve higher accuracy by reducing the amount of data involved"
+C03,complex,sequential,tinyllama-1.1b-int4-ov-cpu,180.3,318.09,33.01,4346.13,140.23,4666.67,83,"Debugging a sudden spike in p99 latency in a microservices pipeline combining STT, an LLM, and streaming TTS can be challenging, but here's a walkthrough on how to debug it:
+
+1. Identify the root cause of the spike in latency: The first step in debugging a sudden spike in p99 latency is to identify the root cause of the spike. In this case, it's likely that the STT service is experiencing high demand, causing a spike in latency.
+
+2. Monitor the STT service:"
+C03,complex,streaming,tinyllama-1.1b-int4-ov-cpu,180.25,234.73,27.93,3642.29,140.15,1999.98,83,"Debugging a sudden spike in p99 latency in a microservices pipeline combining STT, an LLM, and streaming TTS can be challenging, but here's a walkthrough on how to debug it:
+
+1. Identify the root cause of the spike in latency: The first step in debugging a sudden spike in p99 latency is to identify the root cause of the spike. In this case, it's likely that the STT service is experiencing high demand, causing a spike in latency.
+
+2. Monitor the STT service:"
+C04,complex,sequential,tinyllama-1.1b-int4-ov-cpu,180.36,261.41,26.99,3608.53,140.91,3929.81,95,"When building a domain-specific conversational agent with frequently changing data, there are several trade-offs to consider between using Reinforcement Learning (RL) and fine-tuning. RL is a powerful approach for building agents that can learn from experience and adapt to new situations. However, it can be computationally expensive and may not be suitable for building a conversational agent that needs to handle a large amount of data.
+
+One of the main trade-offs between RL and fine-tuning is the amount of data that needs to be available for training. Fine-tuning requires a large amount of labeled data"
+C04,complex,streaming,tinyllama-1.1b-int4-ov-cpu,180.44,165.22,28.3,3675.44,140.57,1458.45,95,"When building a domain-specific conversational agent with frequently changing data, there are several trade-offs to consider between using Reinforcement Learning (RL) and fine-tuning. RL is a powerful approach for building agents that can learn from experience and adapt to new situations. However, it can be computationally expensive and may not be suitable for building a conversational agent that needs to handle a large amount of data.
+
+One of the main trade-offs between RL and fine-tuning is the amount of data that needs to be available for training. Fine-tuning requires a large amount of labeled data"
+C05,complex,sequential,tinyllama-1.1b-int4-ov-cpu,180.51,343.53,27.04,3616.32,140.28,3937.14,88,"A speech-to-text model with a 12 percent Word Error Rate on technical jargon would have a high probability of generating incorrect or misleading results. This means that the model would be unable to understand the technical jargon and would generate incorrect or misleading results.
+
+To mitigate this error cascade, there are several steps that can be taken:
+
+1. Use a pre-trained LLM for speech-to-text generation. This will ensure that the model is trained on a large dataset of technical jargon and can generate accurate and meaningful results.
+
+2"
+C05,complex,streaming,tinyllama-1.1b-int4-ov-cpu,180.49,218.98,29.23,3756.3,140.21,1446.44,88,"A speech-to-text model with a 12 percent Word Error Rate on technical jargon would have a high probability of generating incorrect or misleading results. This means that the model would be unable to understand the technical jargon and would generate incorrect or misleading results.
+
+To mitigate this error cascade, there are several steps that can be taken:
+
+1. Use a pre-trained LLM for speech-to-text generation. This will ensure that the model is trained on a large dataset of technical jargon and can generate accurate and meaningful results.
+
+2"
+C06,complex,sequential,tinyllama-1.1b-int4-ov-cpu,180.19,346.9,23.83,3303.27,140.43,3623.9,91,"Voice activity detection (VAD) and endpointing thresholds are two techniques used in speech recognition to detect when a user has finished speaking and when the system should stop listening for new input. These techniques create a trade-off between premature interruptions and unnatural conversational pauses.
+
+Premature interruptions are when the system stops listening for new input before the user has finished speaking. This can lead to unnatural pauses or stutters in the conversation, as the system waits for the user to finish speaking before continuing. This can be frustrating for the user"
+C06,complex,streaming,tinyllama-1.1b-int4-ov-cpu,180.89,209.41,25.93,3425.33,140.65,1698.91,91,"Voice activity detection (VAD) and endpointing thresholds are two techniques used in speech recognition to detect when a user has finished speaking and when the system should stop listening for new input. These techniques create a trade-off between premature interruptions and unnatural conversational pauses.
+
+Premature interruptions are when the system stops listening for new input before the user has finished speaking. This can lead to unnatural pauses or stutters in the conversation, as the system waits for the user to finish speaking before continuing. This can be frustrating for the user"
+C07,complex,sequential,tinyllama-1.1b-int4-ov-cpu,180.18,237.6,26.99,3530.52,140.58,3851.29,100,"B-tree indexing and hash indexing are two popular data structure options for databases handling both exact-match lookups and range queries under heavy write load. In this comparison, we will examine the performance and scalability of each data structure in terms of query execution time, memory usage, and scalability.
+
+Query Execution Time
+
+B-tree indexing is a popular choice for databases handling exact-match lookups because it provides a fast and efficient way to search for a specific value. In a B-tree, each node stores a range of values, and the search time is proportional to the number of nodes in the tree."
+C07,complex,streaming,tinyllama-1.1b-int4-ov-cpu,180.14,126.81,30.4,3975.81,140.22,1258.19,100,"B-tree indexing and hash indexing are two popular data structure options for databases handling both exact-match lookups and range queries under heavy write load. In this comparison, we will examine the performance and scalability of each data structure in terms of query execution time, memory usage, and scalability.
+
+Query Execution Time
+
+B-tree indexing is a popular choice for databases handling exact-match lookups because it provides a fast and efficient way to search for a specific value. In a B-tree, each node stores a range of values, and the search time is proportional to the number of nodes in the tree."
+C08,complex,sequential,tinyllama-1.1b-int4-ov-cpu,180.41,259.37,25.95,3426.02,140.31,3746.75,84,"To evaluate response quality in a real-time voice agent using an LLM-as-a-judge rubric while minimizing evaluation bias, the following steps can be taken:
+
+1. Define the rubric: Develop a rubric that clearly outlines the criteria for evaluating response quality. The rubric should be specific and detailed, and should include criteria for accuracy, fluency, and comprehension.
+
+2. Train the LLM: Train the LLM to accurately generate responses in the context of the dialogue system. This can be done using a pre-trained model or a fine-t"
+C08,complex,streaming,tinyllama-1.1b-int4-ov-cpu,180.63,159.15,26.14,3348.52,140.23,1460.44,84,"To evaluate response quality in a real-time voice agent using an LLM-as-a-judge rubric while minimizing evaluation bias, the following steps can be taken:
+
+1. Define the rubric: Develop a rubric that clearly outlines the criteria for evaluating response quality. The rubric should be specific and detailed, and should include criteria for accuracy, fluency, and comprehension.
+
+2. Train the LLM: Train the LLM to accurately generate responses in the context of the dialogue system. This can be done using a pre-trained model or a fine-t"
+C09,complex,sequential,tinyllama-1.1b-int4-ov-cpu,180.45,299.28,23.91,3241.34,140.1,3562.26,102,"In transformer inference, there are two phases: prefill and decode. The prefill phase is responsible for filling the input tensor with the pretrained weights of the transformer model. The decode phase is responsible for decoding the input tensor into the output tensor.
+
+The prefill phase is constrained by the hardware resources available to the transformer inference system. The prefill phase is performed on the input tensor, which is a matrix of input tokens. The input tensor is typically a matrix of size (batch size, input sequence length), where the input sequence length is the number of input tokens in the input sequence."
+C09,complex,streaming,tinyllama-1.1b-int4-ov-cpu,180.86,129.08,25.76,3437.31,140.38,797.04,102,"In transformer inference, there are two phases: prefill and decode. The prefill phase is responsible for filling the input tensor with the pretrained weights of the transformer model. The decode phase is responsible for decoding the input tensor into the output tensor.
+
+The prefill phase is constrained by the hardware resources available to the transformer inference system. The prefill phase is performed on the input tensor, which is a matrix of input tokens. The input tensor is typically a matrix of size (batch size, input sequence length), where the input sequence length is the number of input tokens in the input sequence."
+C10,complex,sequential,tinyllama-1.1b-int4-ov-cpu,181.17,261.05,27.22,3473.53,140.53,3795.24,83,"To inspect and fix the low TTFT (Total Time to First Thrill) metric of a streaming voice agent, the following metrics would be inspected:
+
+1. Audio quality: Check if the audio quality is good, with no distortion or background noise.
+
+2. Speech recognition accuracy: Ensure that the speech recognition accuracy is high, with no errors or glitches.
+
+3. Speech synthesis accuracy: Check if the synthesis accuracy is high, with no errors or glitches.
+
+4. Speech recognition latency: Check if the speech recognition latency"
+C10,complex,streaming,tinyllama-1.1b-int4-ov-cpu,180.26,158.2,29.74,3668.71,140.3,1428.53,83,"To inspect and fix the low TTFT (Total Time to First Thrill) metric of a streaming voice agent, the following metrics would be inspected:
+
+1. Audio quality: Check if the audio quality is good, with no distortion or background noise.
+
+2. Speech recognition accuracy: Ensure that the speech recognition accuracy is high, with no errors or glitches.
+
+3. Speech synthesis accuracy: Check if the synthesis accuracy is high, with no errors or glitches.
+
+4. Speech recognition latency: Check if the speech recognition latency"

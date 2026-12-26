@@ -32,7 +32,7 @@ swarajkhan2003@gmail.com}
 \maketitle
 
 \begin{abstract}
-Real-time conversational voice agents require low end-to-end Time-to-First-Audio (TTFA)---ideally below the 800\,ms human conversational turn-taking threshold---while maintaining high factual accuracy and response coherence. This paper presents a controlled empirical study comparing local 4-bit quantized CPU inference (\texttt{TinyLlama-1.1B-Chat-v1.0-int4-ov} via OpenVINO GenAI) against cloud-based API streaming (\texttt{openai/gpt-oss-20b} via Groq) across a frozen 30-prompt benchmark stratified into three complexity tiers (Simple, Moderate, and Complex). Using streaming token telemetry and an unbiased LLM-as-a-Judge evaluation protocol (\texttt{qwen/qwen3.8-27b}) scoring coherence, factual accuracy, and completeness on a 1--5 scale, we quantify the latency--accuracy Pareto trade-off between edge predictability and cloud-scale reasoning. Results show that local CPU streaming delivers tightly bounded latency (1188.2\,ms mean TTFA, $p_{95}=1881.8$\,ms) with an overall quality score of 2.50/5. In contrast, cloud streaming achieves superior overall quality (3.63/5) and beats the 800\,ms threshold on Simple prompts (683.6\,ms mean, 4.90/5 score), yet exhibits severe tail-latency inflation (10080.1\,ms overall mean, $p_{95}=24111.1$\,ms) due to reasoning-token overhead on Moderate and Complex queries. We conclude with practical architectural guidelines for complexity-aware hybrid routing in latency-sensitive voice-agent deployments.
+Real-time conversational voice agents require low end-to-end Time-to-First-Audio (TTFA), with 800\,ms used here as an operational target for first-audio onset, while maintaining high factual accuracy and response coherence. This paper presents a controlled empirical study comparing local 4-bit quantized CPU inference (\texttt{TinyLlama-1.1B-Chat-v1.0-int4-ov} via OpenVINO GenAI) against cloud-based API streaming (\texttt{openai/gpt-oss-20b} via Groq) across a frozen 30-prompt benchmark stratified into three complexity tiers (Simple, Moderate, and Complex). Using streaming token telemetry and an automated LLM-as-a-Judge evaluation protocol (\texttt{qwen/qwen3.8-27b}) scoring coherence, factual accuracy, and completeness on a 1--5 scale, we quantify the latency--accuracy Pareto trade-off between edge predictability and cloud-scale reasoning. Results show that local CPU streaming delivers tightly bounded latency (1188.2\,ms mean TTFA, $p_{95}=1881.8$\,ms) with an overall quality score of 2.50/5. In contrast, cloud streaming achieves superior overall quality (3.63/5) and beats the 800\,ms threshold on Simple prompts (683.6\,ms mean, 4.90/5 score), yet exhibits severe tail-latency inflation (10080.1\,ms overall mean, $p_{95}=24111.1$\,ms) due to reasoning-token overhead on Moderate and Complex queries. We conclude with practical architectural guidelines for complexity-aware hybrid routing in latency-sensitive voice-agent deployments.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -40,7 +40,7 @@ Voice agents, latency--accuracy trade-off, OpenVINO, quantization, streaming inf
 \end{IEEEkeywords}
 
 \section{Introduction}
-Conversational voice agents are increasingly deployed in interactive tutoring, customer support, and hands-free accessibility workflows. Unlike text-based chatbots, voice interfaces impose strict perceptual latency constraints: human speakers expect a conversational turn-taking pause of roughly 200--800\,ms before an agent begins speaking. Delays exceeding this threshold degrade naturalness, interrupt dialogue flow, and increase user abandonment rates.
+Conversational voice agents are increasingly deployed in interactive tutoring, customer support, and hands-free accessibility workflows. Unlike text-based chatbots, voice interfaces impose strict perceptual latency constraints. Prior work reports typical inter-turn gaps of roughly 200\,ms despite speech-production latencies exceeding 600\,ms [1]. We therefore use 800\,ms as an operational target for first-audio onset; delays beyond this target may disrupt perceived turn-taking.
 
 Architecting a real-time voice pipeline requires balancing three competing objectives:
 \begin{enumerate}
@@ -53,15 +53,15 @@ In this work, we conduct a reproducible, apples-to-apples benchmark comparing a 
 \begin{itemize}
     \item A frozen 30-prompt voice-agent benchmark stratified equally into Simple, Moderate, and Complex conversational queries.
     \item A unified telemetry harness measuring both sequential and streaming TTFA, TTFT, and average ITL under identical conditions.
-    \item An automated, unbiased LLM-as-a-Judge evaluation quantifying quality degradation across complexity tiers and visualizing the latency--accuracy trade-off relative to the 800\,ms conversational threshold.
+    \item An automated LLM-as-a-Judge evaluation quantifying quality across complexity tiers and visualizing the latency--accuracy trade-off relative to the 800\,ms operational target.
 \end{itemize}
 
 \section{Related Work}
 \subsection{Quantized Local Inference for Edge AI}
-Weight-only quantization (e.g., INT4/INT8) reduces memory bandwidth bottlenecks during autoregressive token generation on commodity CPUs. Toolkits such as OpenVINO GenAI optimize transformer execution graphs for x86 architectures, enabling small language models (1B--3B parameters) to run locally without discrete GPUs.
+Low-bit weight quantization can reduce model storage and memory requirements, making autoregressive inference more practical on constrained hardware [2]. OpenVINO GenAI provides optimized inference and streaming support, while TinyLlama is a 1.1B-parameter model designed for compact deployment [3], [4].
 
 \subsection{Cloud Streaming and Turn-Taking Latency}
-Cloud inference engines leveraging specialized hardware achieve low TTFT and high token generation rates, though wide-area network round-trip time (RTT), API rate limits, and hidden reasoning-token budgets introduce tail-latency variability. Prior studies on voice pipelines highlight that token-level streaming---passing partial sentences to TTS before LLM completion---is essential to hide generation latency from the end user.
+Cloud inference engines can provide high-throughput generation, though network round-trip time (RTT), API rate limits, and reasoning-token budgets can introduce tail-latency variability. In our harness, streaming allows TTS to begin when the first sentence chunk is available, so TTFA measures first-chunk audio onset rather than full-response completion. The cloud endpoint is accessed through the Groq streaming API [5].
 
 \section{Methodology}
 \subsection{Benchmark Dataset}
@@ -75,8 +75,8 @@ To ensure strict comparability across both systems, we constructed a frozen eval
 \subsection{System Configurations}
 We evaluate two representative voice-agent backends:
 \begin{itemize}
-    \item \textbf{Local Edge (CPU):} \texttt{TinyLlama-1.1B-Chat-v1.0-int4-ov} executed locally on a Windows 11 laptop CPU using Python 3.14 and OpenVINO GenAI (\texttt{run\_step2\_openvino.py}).
-    \item \textbf{Cloud API:} \texttt{openai/gpt-oss-20b} accessed via Groq's streaming chat completions API (\texttt{run\_step2\_groq.py}) with explicit reasoning-effort control to avoid hidden reasoning-token exhaustion.
+    \item \textbf{Local Edge (CPU):} \texttt{TinyLlama-1.1B-\allowbreak Chat-\allowbreak v1.0-\allowbreak int4-\allowbreak ov} executed locally on a Windows 11 laptop CPU using Python 3.14 and OpenVINO GenAI (\texttt{run\_step2\_openvino.py}).
+    \item \textbf{Cloud API:} \texttt{openai/gpt-oss-20b} accessed via Groq's streaming chat completions API [5] (\texttt{run\_step2\_groq.py}) with explicit reasoning-effort control to reduce hidden reasoning-token exhaustion.
 \end{itemize}
 
 \subsection{Latency Metrics and Telemetry}
@@ -89,7 +89,7 @@ All timestamps are captured via monotonic high-resolution counters (\texttt{time
 We evaluate both \textit{sequential} mode (waiting for full LLM completion before TTS) and \textit{streaming} mode (dispatching the first sentence/chunk immediately). Tail latency is summarized using Mean, median ($p_{50}$), and 95th percentile ($p_{95}$).
 
 \subsection{LLM-as-a-Judge Evaluation Protocol}
-To evaluate response quality without human-rater bias, all 60 streaming responses (30 local + 30 cloud) are scored by an independent evaluator model (\texttt{qwen/qwen3.8-27b}) prompted via \texttt{judge\_responses.py} at temperature $0.0$ with structured JSON output. Each response is graded on a 1--5 Likert scale across three dimensions:
+To apply a consistent automated rubric, all 60 streaming responses (30 local + 30 cloud) are scored by an independent evaluator model (\texttt{qwen/qwen3.8-27b}) prompted via \texttt{judge\_responses.py} at temperature $0.0$ with structured JSON output. LLM-as-a-Judge methods are scalable but can exhibit biases, so these scores are treated as automated comparative estimates rather than human ratings [6]. Each response is graded on a 1--5 Likert scale across three dimensions:
 \begin{enumerate}
     \item \textbf{Coherence (Coh):} Grammatical fluency and conversational clarity for spoken delivery.
     \item \textbf{Factual Accuracy (Acc):} Correctness and absence of hallucinations.
@@ -115,6 +115,7 @@ Table~\ref{tab:overall} summarizes overall latency and quality metrics across al
 \centering
 \caption{Overall Local vs.\ Cloud Streaming Summary ($N=30$ Prompts)}
 \label{tab:overall}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
 \textbf{System} & \textbf{Mean} & \textbf{$p_{50}$} & \textbf{$p_{95}$} & \textbf{Coh} & \textbf{Acc} & \textbf{Comp} & \textbf{Score} \\
@@ -124,6 +125,7 @@ TinyLlama-1.1B INT4 & 1188.2  & 1145.1 & 1881.8  & 2.80 & 2.67 & 2.03 & 2.50 \\
 Groq gpt-oss-20b    & 10080.1 & 846.5  & 24111.1 & 3.60 & 4.13 & 3.17 & 3.63 \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 \subsection{Scaling Across Prompt Complexity Tiers}
@@ -178,15 +180,17 @@ This paper systematically evaluated the latency--accuracy trade-off between loca
 Our benchmark evaluates a single local CPU configuration and 30 English prompts. Future work will extend the dataset to multilingual Indian-English queries, incorporate end-to-end acoustic MOS (Mean Opinion Score) testing with live STT/TTS engines, and implement an adaptive confidence-based local/cloud router.
 
 \section*{Code and Data Availability}
-The benchmark prompts, analysis scripts, figures, and per-prompt result exports used in this study are available at \url{https://github.com/swaroop-khan/voice-agent-latency-bench/tree/paper-artifacts-v1}. The repository includes instructions for reproducing the reported tables and figures.
+The benchmark prompts, analysis scripts, figures, and per-prompt result exports used in this study are available at \url{https://github.com/swaroop-khan/voice-agent-latency-bench/tree/paper-artifacts-v2}. The repository includes instructions for reproducing the reported tables and figures.
 \section*{Acknowledgment}
 OpenAI ChatGPT was used to assist with LaTeX formatting and manuscript organization, including checking figure references and consolidating the limitations and future-work material under the conclusion. It was not used to design or conduct experiments, analyze data, or generate the reported results or figures. The authors are responsible for the final manuscript.
 
 \begin{thebibliography}{00}
-\bibitem{openvino} Intel Corporation, ``OpenVINO GenAI Toolkit Documentation,'' 2026. [Online]. Available: \url{https://docs.openvino.ai}
-\bibitem{tinyllama} P. Zhang, G. Zeng, T. Wang, and W. Lu, ``TinyLlama: An Open-Source Small Language Model,'' \textit{arXiv preprint arXiv:2401.02385}, 2024.
-\bibitem{groq} Groq Inc., ``GroqCloud API Documentation,'' 2026. [Online]. Available: \url{https://console.groq.com/docs}
-\bibitem{judge} L. Zheng \textit{et al.}, ``Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,'' \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2023.
+\bibitem{turntaking} S. C. Levinson and F. Torreira, ``Timing in turn-taking and its implications for processing models of language,'' \textit{Frontiers in Psychology}, vol. 6, art. 731, 2015, doi: 10.3389/fpsyg.2015.00731.
+\bibitem{gptq} E. Frantar, S. Ashkboos, T. Hoefler, and D. Alistarh, ``GPTQ: Accurate post-training quantization for generative pre-trained transformers,'' in \textit{Proc. International Conference on Learning Representations (ICLR)}, 2023.
+\bibitem{tinyllama} P. Zhang, G. Zeng, T. Wang, and W. Lu, ``TinyLlama: An open-source small language model,'' \textit{arXiv preprint arXiv:2401.02385}, 2024.
+\bibitem{openvino} Intel Corporation, ``OpenVINO GenAI documentation,'' 2026. [Online]. Available: \url{https://docs.openvino.ai}
+\bibitem{groq} Groq Inc., ``GroqCloud API documentation,'' 2026. [Online]. Available: \url{https://console.groq.com/docs}
+\bibitem{judge} L. Zheng \textit{et al.}, ``Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,'' in \textit{Advances in Neural Information Processing Systems}, vol. 36, 2023, doi: 10.52202/075280-2020.
 \end{thebibliography}
 
 \end{document}

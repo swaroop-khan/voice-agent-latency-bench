@@ -6,7 +6,7 @@ from pathlib import Path
 
 from groq import Groq
 
-JUDGE_MODEL = os.environ.get("GROQ_JUDGE_MODEL", "openai/gpt-oss-120b")
+JUDGE_MODEL = os.environ.get("GROQ_JUDGE_MODEL", "qwen/qwen3.8-27b")
 PROMPTS_FILE = Path("prompts.json")
 LOCAL_CSV = Path("results/openvino_tinyllama_int4.csv")
 CLOUD_CSV = Path("results/groq_gpt_oss_20b.csv")

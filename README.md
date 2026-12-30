@@ -1,6 +1,6 @@
 # Voice Agent Latency Benchmark
 
-Artifacts for **“Latency and Quality in Real-Time Voice Agents: A Benchmark of Local OpenVINO and Cloud Streaming.”** This repository contains the frozen 30-prompt benchmark, scripts, figures, and per-prompt result exports used for the manuscript.
+Artifacts for **“Latency and Quality in Real-Time Voice Agents: A Benchmark of Local OpenVINO and Cloud Streaming.”** This repository contains the frozen 30-prompt benchmark, scripts, figures, and per-prompt result exports used for the manuscript. The submission-ready paper artifacts are pinned at the [`paper-artifacts-v3` release](https://github.com/swaroop-khan/voice-agent-latency-bench/tree/paper-artifacts-v3).
 
 ## Contents
 

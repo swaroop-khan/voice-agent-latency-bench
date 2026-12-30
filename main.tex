@@ -8,7 +8,7 @@
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{booktabs}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
@@ -129,12 +129,13 @@ Groq gpt-oss-20b    & 10080.1 & 846.5  & 24111.1 & 3.60 & 4.13 & 3.17 & 3.63 \\
 \end{table}
 
 \subsection{Scaling Across Prompt Complexity Tiers}
-Table~\ref{tab:tiers} and Fig.~\ref{fig:tier_scaling} break down latency and quality across Simple, Moderate, and Complex prompts. On local CPU, TTFA scales smoothly and linearly with prompt complexity (869.1\,ms $\rightarrow$ 1176.5\,ms $\rightarrow$ 1518.9\,ms), while quality degrades monotonically from 3.47/5 to 1.67/5. On cloud streaming, Simple queries achieve sub-800\,ms responsiveness (683.6\,ms) and near-perfect quality (4.90/5). However, Moderate and Complex tiers trigger massive latency spikes (17839.8\,ms and 11716.8\,ms mean TTFA, respectively), with Complex quality dropping sharply to 1.97/5 under constrained token budgets.
+Table~\ref{tab:tiers} reports streaming latency and quality for both systems across Simple, Moderate, and Complex prompts. On local CPU, mean TTFA increases across the tiers (869.1\,ms, 1176.5\,ms, and 1518.9\,ms), while quality decreases from 3.47/5 to 1.67/5. On cloud streaming, Simple queries achieve sub-800\,ms responsiveness (683.6\,ms) and near-perfect quality (4.90/5). Moderate and Complex tiers have much higher mean TTFA (17839.8\,ms and 11716.8\,ms, respectively), and Complex quality is 1.97/5. Fig.~\ref{fig:tier_scaling} shows a separate local-CPU comparison of sequential and streaming TTFA across the three tiers.
 
 \begin{table}[t]
 \centering
 \caption{Breakdown by Prompt Complexity Tier (Streaming Mode)}
 \label{tab:tiers}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}llrr@{}}
 \toprule
 \textbf{System} & \textbf{Tier} & \textbf{TTFA Mean (ms)} & \textbf{Score (/5)} \\
@@ -147,13 +148,14 @@ Groq gpt-oss-20b    & Simple   & 683.6   & 4.90 \\
 Groq gpt-oss-20b    & Moderate & 17839.8 & 4.03 \\
 Groq gpt-oss-20b    & Complex  & 11716.8 & 1.97 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{figures/fig2_tier_scaling.png}
-    \caption{End-to-end TTFA scaling across Simple, Moderate, and Complex prompt tiers in streaming mode.}
+    \caption{Local CPU end-to-end TTFA across Simple, Moderate, and Complex prompt tiers, comparing sequential and streaming modes.}
     \label{fig:tier_scaling}
 \end{figure}
 
@@ -177,10 +179,10 @@ Our results refute the assumption that cloud inference is uniformly faster than 
 \section{Conclusion and Future Work}
 This paper systematically evaluated the latency--accuracy trade-off between local INT4-quantized OpenVINO inference and cloud API streaming for real-time voice agents. By combining monotonic streaming telemetry with structured LLM-as-a-Judge scoring, we demonstrated that while cloud streaming achieves superior overall accuracy (3.63/5 vs.\ 2.50/5) and sub-800\,ms performance on Simple prompts (683.6\,ms), local quantized execution provides vastly tighter tail-latency bounds ($p_{95}=1881.8$\,ms vs.\ 24111.1\,ms). Complexity-aware hybrid routing---paired with careful reasoning-budget configuration---offers the most practical path toward reliable, natural conversational turn-taking.
 
-Our benchmark evaluates a single local CPU configuration and 30 English prompts. Future work will extend the dataset to multilingual Indian-English queries, incorporate end-to-end acoustic MOS (Mean Opinion Score) testing with live STT/TTS engines, and implement an adaptive confidence-based local/cloud router.
+Our benchmark evaluates a single local CPU configuration and 30 English prompts. STT and TTS delays are simulated with fixed values, so the measurements do not represent a complete acoustic pipeline. Future work will extend the dataset to multilingual Indian-English queries, incorporate end-to-end acoustic MOS (Mean Opinion Score) testing with live STT/TTS engines, and implement an adaptive confidence-based local/cloud router.
 
 \section*{Code and Data Availability}
-The benchmark prompts, analysis scripts, figures, and per-prompt result exports used in this study are available at \url{https://github.com/swaroop-khan/voice-agent-latency-bench/tree/paper-artifacts-v2}. The repository includes instructions for reproducing the reported tables and figures.
+The benchmark prompts, analysis scripts, figures, and per-prompt result exports used in this study are available at \url{https://github.com/swaroop-khan/voice-agent-latency-bench/tree/paper-artifacts-v3}. The repository includes instructions for reproducing the reported tables and figures.
 \section*{Acknowledgment}
 OpenAI ChatGPT was used to assist with LaTeX formatting and manuscript organization, including checking figure references and consolidating the limitations and future-work material under the conclusion. It was not used to design or conduct experiments, analyze data, or generate the reported results or figures. The authors are responsible for the final manuscript.
 

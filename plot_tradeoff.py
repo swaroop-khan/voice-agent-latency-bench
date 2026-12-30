@@ -3,6 +3,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import matplotlib.ticker as ticker
 import numpy as np
 
 INPUT_CSV = Path("results/judged_scores.csv")
@@ -17,7 +18,7 @@ plt.rcParams.update({
     "axes.labelsize": 9,
     "axes.titlesize": 9.5,
     "legend.fontsize": 7.5,
-    "xtick.labelsize": 8,
+    "xtick.labelsize": 7.5,
     "ytick.labelsize": 8,
 })
 
@@ -26,7 +27,15 @@ def load_rows():
     with INPUT_CSV.open("r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
-        for key in ["e2e_ttfa_ms", "llm_ttft_ms", "llm_avg_itl_ms", "coherence", "factual_accuracy", "completeness", "overall_score"]:
+        for key in [
+            "e2e_ttfa_ms",
+            "llm_ttft_ms",
+            "llm_avg_itl_ms",
+            "coherence",
+            "factual_accuracy",
+            "completeness",
+            "overall_score",
+        ]:
             r[key] = float(r[key])
     return rows
 
@@ -67,7 +76,7 @@ def print_tier_table(by_sys):
 
 def plot_latency_vs_accuracy(by_sys):
     # IEEE single-column width = 3.5 inches
-    fig, ax = plt.subplots(figsize=(3.5, 2.8), dpi=600)
+    fig, ax = plt.subplots(figsize=(3.5, 2.9), dpi=600)
 
     styles = {
         "TinyLlama-1.1B-int4 (CPU)": {"color": "#D55E00", "marker": "o", "short": "TinyLlama-1.1B INT4 (CPU)"},
@@ -102,29 +111,54 @@ def plot_latency_vs_accuracy(by_sys):
             linewidths=0.9,
             zorder=4,
         )
+
+        if "Cloud" in sys_name:
+            # Place Groq callout below-left of its centroid so it stays inside the frame
+            xytext, ha, va = (-18, -32), "right", "top"
+        else:
+            # Keep TinyLlama callout fully inside the plot area (away from the y-axis label)
+            xytext, ha, va = (18, 28), "left", "bottom"
+
         ax.annotate(
             f"Mean\n({mx:.0f} ms, {my:.2f})",
             xy=(mx, my),
-            xytext=(8, -16) if "Cloud" in sys_name else (-62, -24),
+            xytext=xytext,
             textcoords="offset points",
+            ha=ha,
+            va=va,
             fontsize=6.5,
             color=st["color"],
             fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.2", fc="white", ec=st["color"], lw=0.6, alpha=0.9),
-            arrowprops=dict(arrowstyle="-", color=st["color"], lw=0.6),
+            bbox=dict(boxstyle="round,pad=0.2", fc="white", ec=st["color"], lw=0.6, alpha=0.95),
+            arrowprops=dict(arrowstyle="-", color=st["color"], lw=0.7),
             zorder=5,
         )
 
-    # 800 ms human conversational threshold
+    # 800 ms human conversational threshold; keep its label clear of the
+    # high-scoring points clustered near the top of the plot.
     ax.axvline(800, color="#444444", linestyle="--", linewidth=0.9, zorder=1)
-    ax.text(820, 1.15, "800 ms\nthreshold", fontsize=6.5, color="#333333", va="bottom")
+    ax.text(
+        1030, 4.82, "800 ms threshold",
+        fontsize=6.2,
+        color="#333333",
+        ha="left",
+        va="center",
+        bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85),
+        zorder=3,
+    )
 
-    ax.set_xlabel("End-to-End Time-to-First-Audio (ms)")
+    # Log scale so 680 ms Simple cloud and 24 s tail latency both read clearly
+    ax.set_xscale("log")
+    ax.set_xticks([500, 800, 1000, 2000, 5000, 10000, 25000])
+    ax.get_xaxis().set_major_formatter(ticker.FuncFormatter(lambda v, _: f"{int(v/1000)}k" if v >= 1000 else f"{int(v)}"))
+    ax.set_xlim(420, 32000)
+
+    ax.set_xlabel("End-to-End Time-to-First-Audio (ms, log scale)")
     ax.set_ylabel("Judge Quality Score (1–5)")
-    ax.set_ylim(0.9, 5.25)
+    ax.set_ylim(0.85, 5.30)
     ax.set_yticks([1, 2, 3, 4, 5])
-    ax.grid(True, linestyle=":", linewidth=0.5, alpha=0.6)
-    ax.legend(loc="lower right", frameon=True, framealpha=0.95)
+    ax.grid(True, which="major", linestyle=":", linewidth=0.5, alpha=0.6)
+    ax.legend(loc="lower right", frameon=True, framealpha=0.95, edgecolor="#cccccc")
     ax.set_title("Latency–Accuracy Trade-off (Streaming Mode)", pad=6)
 
     fig.tight_layout(pad=0.6)
